@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Perys Beauty</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="js/data.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f4f4f6; color: #1a1a1a; min-height: 100vh; }
+
+    :root {
+      --accent: #d4447c;
+      --accent-light: #f9e8f0;
+      --accent-dark: #b8365f;
+      --bg: #ffffff;
+      --bg-alt: #f4f4f6;
+      --border: #e8e8e8;
+      --text-light: #6b6b6b;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    /* ---- Login ---- */
+    .login-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    .login-card { background: var(--bg); border-radius: var(--radius); padding: 48px 40px; max-width: 420px; width: 100%; box-shadow: var(--shadow); text-align: center; }
+    .login-logo { font-size: 2rem; font-weight: 700; letter-spacing: 0.05em; color: #1a1a1a; margin-bottom: 8px; }
+    .login-logo span { color: var(--accent); }
+    .login-subtitle { color: var(--text-light); font-size: 0.88rem; margin-bottom: 32px; }
+    .login-card input[type="password"] { width: 100%; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 1rem; font-family: inherit; outline: none; margin-bottom: 12px; transition: border-color 0.2s; }
+    .login-card input:focus { border-color: var(--accent); }
+    .login-card input.error { border-color: #ef4444; }
+    .login-error { color: #ef4444; font-size: 0.82rem; margin-bottom: 12px; display: none; }
+    .login-error.show { display: block; }
+
+    /* ---- Buttons ---- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 24px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; font-family: inherit; cursor: pointer; border: none; transition: all 0.2s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-light); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger { background: transparent; border: 1.5px solid #fca5a5; color: #ef4444; font-size: 0.78rem; padding: 5px 12px; }
+    .btn-danger:hover { background: #fef2f2; }
+    .btn-full { width: 100%; }
+
+    /* ---- Admin Panel ---- */
+    .admin-panel { display: none; }
+    .admin-panel.show { display: block; }
+
+    .admin-header { background: #1a1a1a; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .admin-header .logo { font-size: 1.2rem; font-weight: 700; color: #fff; letter-spacing: 0.05em; }
+    .admin-header .logo span { color: var(--accent); }
+    .admin-header-right { display: flex; align-items: center; gap: 12px; }
+    .logout-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 16px; border-radius: 999px; font-size: 0.82rem; font-family: inherit; cursor: pointer; transition: background 0.2s; }
+    .logout-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .admin-body { max-width: 1000px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* ---- Stats ---- */
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .stat-card { background: var(--bg); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); text-align: center; }
+    .stat-card strong { display: block; font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+    .stat-card span { font-size: 0.75rem; color: var(--text-light); }
+
+    .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .card { background: var(--bg); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+    .card-title i { color: var(--accent); }
+
+    /* ---- Form ---- */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.75rem; font-weight: 600; margin-bottom: 6px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; }
+    .form-group input[type="date"],
+    .form-group select { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-family: inherit; outline: none; transition: border-color 0.2s; color: #1a1a1a; background: var(--bg); }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+
+    /* ---- Master tabs ---- */
+    .master-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .master-tab {
+      padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border);
+      font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+      color: var(--text-light); background: var(--bg); font-family: inherit;
+    }
+    .master-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .master-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .master-tab.all-tab.active { background: #1a1a1a; border-color: #1a1a1a; }
+
+    /* ---- Slots ---- */
+    .slots-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .slots-label { font-size: 0.75rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; }
+    .slots-legend { display: flex; gap: 12px; }
+    .legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--text-light); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid var(--border); }
+    .legend-dot.blocked { background: var(--accent); border-color: var(--accent); }
+    .legend-dot.all-blocked { background: #1a1a1a; border-color: #1a1a1a; }
+
+    .slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .slot {
+      padding: 8px 4px; border: 1.5px solid var(--border); border-radius: 7px;
+      text-align: center; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: all 0.18s; user-select: none; color: #1a1a1a; position: relative;
+    }
+    .slot:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+    .slot.blocked-master { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slot.blocked-all { background: #1a1a1a; border-color: #1a1a1a; color: #fff; }
+    .slot.blocked-all:hover { background: #333; }
+
+    .save-hint { font-size: 0.75rem; color: #22c55e; display: flex; align-items: center; gap: 5px; }
+
+    /* ---- Blocked list ---- */
+    .blocked-list { display: flex; flex-direction: column; gap: 8px; max-height: 380px; overflow-y: auto; }
+    .blocked-list:empty::after { content: 'Keine Sperrungen vorhanden'; color: var(--text-light); font-size: 0.85rem; text-align: center; padding: 20px 0; display: block; }
+
+    .blocked-entry { background: var(--bg-alt); border-radius: 8px; padding: 10px 14px; }
+    .blocked-entry__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .blocked-entry__date { font-weight: 700; font-size: 0.85rem; }
+    .blocked-entry__masters { display: flex; flex-direction: column; gap: 4px; }
+    .blocked-master-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .master-name-tag { font-size: 0.75rem; font-weight: 700; color: var(--accent); min-width: 60px; }
+    .master-name-tag.all { color: #1a1a1a; }
+    .slot-tags { display: flex; flex-wrap: wrap; gap: 3px; flex: 1; }
+    .slot-tag { background: var(--accent-light); color: var(--accent); border-radius: 4px; padding: 2px 7px; font-size: 0.72rem; font-weight: 600; }
+    .slot-tag.all { background: #f0f0f0; color: #1a1a1a; }
+    .del-master-btn { background: none; border: none; cursor: pointer; color: #fca5a5; font-size: 0.75rem; padding: 2px 4px; border-radius: 4px; transition: color 0.2s; }
+    .del-master-btn:hover { color: #ef4444; }
+
+    /* ---- Toast ---- */
+    .toast { position: fixed; bottom: 24px; right: 24px; background: #1a1a1a; color: #fff; padding: 11px 18px; border-radius: 8px; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; z-index: 9999; transform: translateY(80px); opacity: 0; transition: all 0.3s ease; pointer-events: none; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast i { color: #22c55e; }
+
+    /* ---- Main tabs ---- */
+    .main-tabs { display: flex; gap: 4px; margin-bottom: 24px; background: var(--bg); border-radius: 10px; padding: 5px; box-shadow: var(--shadow); width: fit-content; }
+    .main-tab { padding: 9px 22px; border-radius: 7px; border: none; font-size: 0.88rem; font-weight: 600; font-family: inherit; cursor: pointer; color: var(--text-light); background: transparent; transition: all 0.2s; display: flex; align-items: center; gap: 7px; }
+    .main-tab.active { background: var(--accent); color: #fff; }
+    .main-tab:not(.active):hover { background: var(--accent-light); color: var(--accent); }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    /* ---- Bilder tab ---- */
+    .img-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .img-row:last-child { border-bottom: none; }
+    .img-thumb { width: 72px; height: 52px; border-radius: 7px; object-fit: cover; border: 2px solid var(--border); flex-shrink: 0; background: var(--bg-alt); }
+    .img-meta { flex: 1; min-width: 0; }
+    .img-label { font-size: 0.78rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
+    .img-url-row { display: flex; gap: 6px; align-items: center; }
+    .img-url-input { flex: 1; padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 7px; font-size: 0.82rem; font-family: inherit; outline: none; min-width: 0; transition: border-color 0.2s; color: #1a1a1a; }
+    .img-url-input:focus { border-color: var(--accent); }
+    .img-url-input.gdrive { border-color: #4285f4; }
+    .img-actions { display: flex; gap: 5px; flex-shrink: 0; }
+    .img-btn { width: 32px; height: 32px; border-radius: 7px; border: 1.5px solid var(--border); background: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--text-light); transition: all 0.2s; font-family: inherit; }
+    .img-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .img-btn.upload { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+    .img-btn.reset { border-color: #fca5a5; color: #ef4444; }
+    .img-btn.reset:hover { background: #fef2f2; }
+    .gdrive-hint { font-size: 0.72rem; color: #4285f4; margin-top: 3px; display: none; }
+    .gdrive-hint.show { display: block; }
+    .bilder-section-title { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); margin: 20px 0 4px; padding-bottom: 6px; border-bottom: 2px solid var(--accent-light); }
+
+    @media (max-width: 700px) {
+      .admin-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .slots-grid { grid-template-columns: repeat(4, 1fr); }
+      .img-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">PERYS<span>.</span></div>
+      <div class="login-subtitle">Administrationsbereich — Terminverwaltung</div>
+      <input type="password" id="passwordInput" placeholder="Passwort eingeben" autocomplete="current-password">
+      <div class="login-error" id="loginError">Falsches Passwort. Bitte versuchen Sie es erneut.</div>
+      <button class="btn btn-primary btn-full" id="loginBtn">
+        <i class="fa-solid fa-lock-open"></i> Einloggen
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <div class="logo">PERYS<span>.</span> Admin</div>
+      <div class="admin-header-right">
+        <button class="logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Abmelden</button>
+      </div>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- Main tab switcher -->
+      <div class="main-tabs">
+        <button class="main-tab active" data-main-tab="termine"><i class="fa-solid fa-calendar-xmark"></i> Termine</button>
+        <button class="main-tab" data-main-tab="bilder"><i class="fa-solid fa-images"></i> Bilder</button>
+      </div>
+
+      <!-- Tab: Termine -->
+      <div class="tab-section active" id="tab-termine">
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card"><strong id="statDates">0</strong><span>Tage gesperrt</span></div>
+        <div class="stat-card"><strong id="statSlots">0</strong><span>Slots gesperrt</span></div>
+        <div class="stat-card"><strong id="statNext">—</strong><span>Nächste Sperrung</span></div>
+        <div class="stat-card"><strong id="statMasters">0</strong><span>Betroffene Masters</span></div>
+      </div>
+
+      <div class="admin-grid">
+
+        <!-- Left: Block editor -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-calendar-xmark"></i> Zeit blockieren</div>
+
+          <div class="form-group">
+            <label>Datum</label>
+            <input type="date" id="adminDate">
+          </div>
+
+          <div class="form-group">
+            <label>Mitarbeiter / Leistung</label>
+            <div class="master-tabs" id="masterTabs">
+              <button class="master-tab all-tab active" data-master="__all__">Alle</button>
+              <button class="master-tab" data-master="Anna">Anna <small style="opacity:.7;font-weight:400;">Haare</small></button>
+              <button class="master-tab" data-master="Sophie">Sophie <small style="opacity:.7;font-weight:400;">Nägel</small></button>
+              <button class="master-tab" data-master="Maria">Maria <small style="opacity:.7;font-weight:400;">Kosmetik</small></button>
+              <button class="master-tab" data-master="Leon">Leon <small style="opacity:.7;font-weight:400;">Barbier</small></button>
+            </div>
+          </div>
+
+          <div class="slots-header">
+            <div class="slots-label">Slots klicken</div>
+            <div class="slots-legend">
+              <div class="legend-item"><div class="legend-dot blocked"></div><span>Dieser MA</span></div>
+              <div class="legend-item"><div class="legend-dot all-blocked"></div><span>Alle</span></div>
+            </div>
+          </div>
+
+          <div class="slots-grid" id="adminSlotsGrid"></div>
+
+          <div class="save-hint"><i class="fa-solid fa-circle-check"></i> Automatisch gespeichert</div>
+        </div>
+
+        <!-- Right: Blocked list -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-list-check"></i> Alle Sperrungen</div>
+          <div class="blocked-list" id="blockedList"></div>
+          <button class="btn btn-outline btn-full" id="clearOldBtn" style="margin-top:14px;font-size:0.82rem;">
+            <i class="fa-solid fa-broom"></i> Vergangene löschen
+          </button>
+        </div>
+
+      </div>
+
+      </div><!-- /tab-termine -->
+
+      <!-- Tab: Bilder -->
+      <div class="tab-section" id="tab-bilder">
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-images"></i> Bilder verwalten</div>
+          <p style="font-size:0.82rem;color:var(--text-light);margin-bottom:8px;">
+            Foto hochladen oder URL einfügen (Google Drive, Dropbox, beliebiger Link). Änderungen werden sofort auf der Website sichtbar.
+          </p>
+          <div id="bilderList"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastText"></span></div>
+
+  <script>
+    const PASS = 'perys2025';
+    const KEY  = 'perys_blocked_slots';
+    const MASTERS = ['__all__', 'Anna', 'Sophie', 'Maria', 'Leon'];
+    const MASTER_LABELS = { '__all__': 'Alle', 'Anna': 'Anna', 'Sophie': 'Sophie', 'Maria': 'Maria', 'Leon': 'Leon' };
+    const ALL_SLOTS = [
+      '09:00','09:30','10:00','10:30','11:00','11:30',
+      '12:00','12:30','13:00','13:30','14:00','14:30',
+      '15:00','15:30','16:00','16:30','17:00','17:30',
+      '18:00','18:30'
+    ];
+
+    let activeMaster = '__all__';
+
+    const getBlocked = () => JSON.parse(localStorage.getItem(KEY) || '{}');
+    const setBlocked = d => localStorage.setItem(KEY, JSON.stringify(d));
+
+    /* Migrate old array format → new object format */
+    (function migrate() {
+      const data = getBlocked();
+      let changed = false;
+      Object.keys(data).forEach(date => {
+        if (Array.isArray(data[date])) {
+          data[date] = { '__all__': data[date] };
+          changed = true;
+        }
+      });
+      if (changed) setBlocked(data);
+    })();
+
+    /* Toast */
+    let toastTimer;
+    const toast = (msg) => {
+      document.getElementById('toastText').textContent = msg;
+      const el = document.getElementById('toast');
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    };
+
+    /* Login */
+    const doLogin = () => {
+      const val = document.getElementById('passwordInput').value;
+      if (val === PASS) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminPanel').classList.add('show');
+        initAdmin();
+      } else {
+        document.getElementById('loginError').classList.add('show');
+        document.getElementById('passwordInput').classList.add('error');
+        document.getElementById('passwordInput').value = '';
+      }
+    };
+    document.getElementById('loginBtn').addEventListener('click', doLogin);
+    document.getElementById('passwordInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('adminPanel').classList.remove('show');
+      document.getElementById('passwordInput').value = '';
+    });
+
+    /* Init */
+    function initAdmin() {
+      const today = new Date().toISOString().split('T')[0];
+      const dateEl = document.getElementById('adminDate');
+      dateEl.min = today;
+      dateEl.value = today;
+
+      renderSlots();
+      try { renderList(); } catch(e) { console.warn('renderList error:', e); }
+      updateStats();
+
+      dateEl.addEventListener('change', () => { renderSlots(); });
+
+      /* Master tabs */
+      document.getElementById('masterTabs').querySelectorAll('.master-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.master-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMaster = btn.dataset.master;
+          renderSlots();
+        });
+      });
+
+      document.getElementById('clearOldBtn').addEventListener('click', () => {
+        const data = getBlocked();
+        const today = new Date().toISOString().split('T')[0];
+        let count = 0;
+        Object.keys(data).forEach(d => { if (d < today) { delete data[d]; count++; } });
+        setBlocked(data);
+        renderList(); updateStats();
+        toast(count > 0 ? `${count} alte Einträge gelöscht` : 'Keine alten Einträge');
+      });
+    }
+
+    /* Render slot grid */
+    function renderSlots() {
+      const date = document.getElementById('adminDate').value;
+      if (!date) return;
+      const data = getBlocked();
+      const dayData = data[date] || {};
+      const blockedForMaster = dayData[activeMaster] || [];
+      const blockedAll = dayData['__all__'] || [];
+
+      const grid = document.getElementById('adminSlotsGrid');
+      grid.innerHTML = ALL_SLOTS.map(slot => {
+        const isAll = blockedAll.includes(slot);
+        const isMaster = !isAll && blockedForMaster.includes(slot);
+        let cls = isAll ? 'blocked-all' : isMaster ? 'blocked-master' : '';
+        return `<div class="slot ${cls}" data-slot="${slot}" data-date="${date}">${slot}</div>`;
+      }).join('');
+
+      grid.querySelectorAll('.slot').forEach(el => {
+        el.addEventListener('click', () => toggleSlot(el.dataset.date, el.dataset.slot));
+      });
+    }
+
+    /* Toggle */
+    function toggleSlot(date, slot) {
+      const data = getBlocked();
+      if (!data[date]) data[date] = {};
+      if (!data[date][activeMaster]) data[date][activeMaster] = [];
+
+      const arr = data[date][activeMaster];
+      const idx = arr.indexOf(slot);
+      if (idx === -1) {
+        arr.push(slot);
+        arr.sort();
+        toast(`${slot} für ${MASTER_LABELS[activeMaster]} blockiert`);
+      } else {
+        arr.splice(idx, 1);
+        toast(`${slot} für ${MASTER_LABELS[activeMaster]} freigegeben`);
+      }
+
+      /* Cleanup empty */
+      if (data[date][activeMaster].length === 0) delete data[date][activeMaster];
+      if (Object.keys(data[date]).length === 0) delete data[date];
+
+      setBlocked(data);
+      renderSlots();
+      renderList();
+      updateStats();
+    }
+
+    /* Render list */
+    function renderList() {
+      const list = document.getElementById('blockedList');
+      const data = getBlocked();
+      const dates = Object.keys(data).sort();
+
+      if (!dates.length) { list.innerHTML = ''; return; }
+
+      list.innerHTML = dates.map(date => {
+        const dayData = data[date];
+        const mastersHtml = Object.keys(dayData).sort().map(master => {
+          const slots = dayData[master];
+          if (!slots.length) return '';
+          const isAll = master === '__all__';
+          return `
+            <div class="blocked-master-row">
+              <span class="master-name-tag ${isAll ? 'all' : ''}">${MASTER_LABELS[master] || master}</span>
+              <div class="slot-tags">${slots.map(s => `<span class="slot-tag ${isAll ? 'all' : ''}">${s}</span>`).join('')}</div>
+              <button class="del-master-btn" onclick="deleteMasterDay('${date}','${master}')" title="Löschen">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="blocked-entry">
+            <div class="blocked-entry__header">
+              <div class="blocked-entry__date">${formatDate(date)}</div>
+              <button class="btn btn-danger" onclick="deleteDay('${date}')">Alle löschen</button>
+            </div>
+            <div class="blocked-entry__masters">${mastersHtml}</div>
+          </div>`;
+      }).join('');
+    }
+
+    window.deleteDay = (date) => {
+      const data = getBlocked();
+      delete data[date];
+      setBlocked(data);
+      renderSlots(); renderList(); updateStats();
+      toast(`${formatDate(date)} komplett freigegeben`);
+    };
+
+    window.deleteMasterDay = (date, master) => {
+      const data = getBlocked();
+      if (data[date]) {
+        delete data[date][master];
+        if (!Object.keys(data[date]).length) delete data[date];
+      }
+      setBlocked(data);
+      renderSlots(); renderList(); updateStats();
+      toast(`${MASTER_LABELS[master]} am ${formatDate(date)} freigegeben`);
+    };
+
+    /* Stats */
+    function updateStats() {
+      const data = getBlocked();
+      const dates = Object.keys(data);
+      let totalSlots = 0, mastersSet = new Set();
+      dates.forEach(d => {
+        Object.keys(data[d]).forEach(m => {
+          totalSlots += data[d][m].length;
+          if (m !== '__all__') mastersSet.add(m);
+        });
+      });
+      const today = new Date().toISOString().split('T')[0];
+      const next = dates.filter(d => d >= today).sort()[0];
+      document.getElementById('statDates').textContent = dates.length;
+      document.getElementById('statSlots').textContent = totalSlots;
+      document.getElementById('statNext').textContent = next ? formatDate(next).slice(0,5) : '—';
+      document.getElementById('statMasters').textContent = mastersSet.size;
+    }
+
+    function formatDate(s) {
+      if (!s) return '';
+      const d = new Date(s + 'T12:00:00');
+      return d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    /* ============================================================
+       Main tab switching
+    ============================================================ */
+    document.querySelectorAll('[data-main-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-main-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.mainTab).classList.add('active');
+      });
+    });
+
+    /* ============================================================
+       Bilder management
+    ============================================================ */
+    const IMG_KEY = 'perys_images';
+    const getImgOverrides = () => JSON.parse(localStorage.getItem(IMG_KEY) || '{}');
+    const setImgOverrides = d => localStorage.setItem(IMG_KEY, JSON.stringify(d));
+
+    function convertGDriveUrl(url) {
+      const m = url.match(/\/file\/d\/([^/?]+)/);
+      if (m) return `https://drive.google.com/uc?export=view&id=${m[1]}`;
+      const m2 = url.match(/id=([^&]+)/);
+      if (m2 && url.includes('drive.google.com')) return `https://drive.google.com/uc?export=view&id=${m2[1]}`;
+      return url;
+    }
+
+    function resizeAndStore(key, file, thumb, urlInput) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX = 900;
+          const ratio = Math.min(MAX / img.width, MAX / img.height, 1);
+          canvas.width  = Math.round(img.width  * ratio);
+          canvas.height = Math.round(img.height * ratio);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const base64 = canvas.toDataURL('image/jpeg', 0.82);
+          const overrides = getImgOverrides();
+          overrides[key] = base64;
+          setImgOverrides(overrides);
+          thumb.src = base64;
+          urlInput.value = '📷 Hochgeladenes Foto';
+          toast('Foto gespeichert');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderBilder() {
+      const container = document.getElementById('bilderList');
+      const overrides = getImgOverrides();
+
+      /* Group keys by section */
+      const groups = [
+        { label: 'Startseite', keys: ['hero-main', 'about-salon'] },
+        { label: 'Team', keys: ['master-anna', 'master-sophie', 'master-maria', 'master-leon'] },
+        { label: 'Leistungen', keys: ['service-haare', 'service-color', 'service-nagel', 'service-kosmetik'] },
+        { label: 'Galerie — Vorschau', keys: ['index-gallery-1','index-gallery-2','index-gallery-3','index-gallery-4','index-gallery-5'] },
+        { label: 'Galerie — Seite', keys: ['gallery-1','gallery-2','gallery-3','gallery-4','gallery-5','gallery-6','gallery-7','gallery-8','gallery-9','gallery-10','gallery-11','gallery-12'] },
+      ];
+
+      container.innerHTML = '';
+
+      groups.forEach(group => {
+        const title = document.createElement('div');
+        title.className = 'bilder-section-title';
+        title.textContent = group.label;
+        container.appendChild(title);
+
+        group.keys.forEach(key => {
+          const currentSrc = overrides[key] || (typeof IMAGES !== 'undefined' ? IMAGES[key] : '');
+          const label = typeof IMAGE_LABELS !== 'undefined' ? (IMAGE_LABELS[key] || key) : key;
+          const isOverride = !!overrides[key];
+
+          const row = document.createElement('div');
+          row.className = 'img-row';
+          row.innerHTML = `
+            <img class="img-thumb" src="${currentSrc || ''}" alt="${label}" onerror="this.style.opacity='0.3'">
+            <div class="img-meta">
+              <div class="img-label">${label}${isOverride ? ' <span style="color:var(--accent);font-size:0.7rem;">● geändert</span>' : ''}</div>
+              <div class="img-url-row">
+                <input type="text" class="img-url-input" placeholder="URL einfügen oder Foto hochladen..." value="${isOverride && !overrides[key].startsWith('data:') ? overrides[key] : (isOverride ? '📷 Hochgeladenes Foto' : '')}">
+                <div class="img-actions">
+                  <label class="img-btn upload" title="Foto hochladen">
+                    <i class="fa-solid fa-upload"></i>
+                    <input type="file" accept="image/*" style="display:none">
+                  </label>
+                  <button class="img-btn reset" title="Zurücksetzen"><i class="fa-solid fa-rotate-left"></i></button>
+                </div>
+              </div>
+              <div class="gdrive-hint">Google Drive Link erkannt → automatisch konvertiert ✓</div>
+            </div>
+          `;
+
+          const thumb   = row.querySelector('.img-thumb');
+          const urlInput = row.querySelector('.img-url-input');
+          const fileInput = row.querySelector('input[type="file"]');
+          const resetBtn  = row.querySelector('.img-btn.reset');
+          const gdriveHint = row.querySelector('.gdrive-hint');
+
+          /* URL paste */
+          urlInput.addEventListener('blur', () => {
+            let url = urlInput.value.trim();
+            if (!url || url.startsWith('📷')) return;
+            if (url.includes('drive.google.com')) {
+              url = convertGDriveUrl(url);
+              urlInput.value = url;
+              gdriveHint.classList.add('show');
+              setTimeout(() => gdriveHint.classList.remove('show'), 3000);
+            }
+            const overrides = getImgOverrides();
+            overrides[key] = url;
+            setImgOverrides(overrides);
+            thumb.src = url;
+            toast('Bild gespeichert');
+          });
+          urlInput.addEventListener('keydown', e => { if (e.key === 'Enter') urlInput.blur(); });
+
+          /* File upload */
+          fileInput.addEventListener('change', e => {
+            const file = e.target.files[0];
+            if (file) resizeAndStore(key, file, thumb, urlInput);
+          });
+
+          /* Reset */
+          resetBtn.addEventListener('click', () => {
+            const overrides = getImgOverrides();
+            delete overrides[key];
+            setImgOverrides(overrides);
+            const defaultSrc = typeof IMAGES !== 'undefined' ? IMAGES[key] : '';
+            thumb.src = defaultSrc;
+            urlInput.value = '';
+            toast('Standardbild wiederhergestellt');
+            renderBilder();
+          });
+
+          container.appendChild(row);
+        });
+      });
+    }
+
+    /* Render Bilder tab when switched to */
+    document.querySelector('[data-main-tab="bilder"]').addEventListener('click', renderBilder);
+  </script>
+</body>
+</html>

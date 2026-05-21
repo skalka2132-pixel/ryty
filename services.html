@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alle Leistungen bei Perys Beauty Hamburg — Haarschnitt, Colorierung, Maniküre, Kosmetik und Barbier. Preise und Buchung online.">
+  <meta name="keywords" content="Friseur Leistungen Hamburg, Haarschnitt Preise, Maniküre Hamburg, Kosmetik Preisliste">
+  <meta property="og:title" content="Leistungen — Perys Beauty Hamburg">
+  <meta property="og:description" content="Professionelle Schönheitsbehandlungen bei Perys Beauty. Haare, Nägel, Kosmetik, Barbier.">
+  <meta property="og:type" content="website">
+  <title>Leistungen — Perys Beauty | Hamburg</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar__logo">PERYS<span>.</span></a>
+      <ul class="navbar__nav">
+        <li><a href="index.html">Start</a></li>
+        <li><a href="services.html" class="active">Leistungen</a></li>
+        <li><a href="masters.html">Team</a></li>
+        <li><a href="gallery.html">Galerie</a></li>
+        <li><a href="contacts.html">Kontakt</a></li>
+      </ul>
+      <a href="booking.html" class="btn btn-primary navbar__cta">Termin buchen</a>
+      <button class="navbar__burger" id="burgerBtn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="navbar__overlay" id="navOverlay"></div>
+  <div class="navbar__mobile" id="mobileNav">
+    <a href="index.html">Start</a>
+    <a href="services.html" class="active">Leistungen</a>
+    <a href="masters.html">Team</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="contacts.html">Kontakt</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:24px;justify-content:center;">Termin buchen</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="label">Was wir anbieten</span>
+      <h1>Unsere Leistungen</h1>
+      <p>Von Haarschnitt bis Kosmetikbehandlung — alles für Ihre Schönheit unter einem Dach.</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Tabs -->
+      <div class="services-tabs fade-in" id="servicesTabs">
+        <button class="tab-btn active" data-tab="haare">
+          <i class="fa-solid fa-scissors"></i> Haare
+        </button>
+        <button class="tab-btn" data-tab="naegel">
+          <i class="fa-solid fa-hand-sparkles"></i> Nägel
+        </button>
+        <button class="tab-btn" data-tab="kosmetik">
+          <i class="fa-solid fa-spa"></i> Kosmetik
+        </button>
+        <button class="tab-btn" data-tab="herren">
+          <i class="fa-solid fa-user-tie"></i> Herren
+        </button>
+      </div>
+
+      <!-- Haare -->
+      <div class="tab-content" id="tab-haare">
+        <div class="service-list fade-in">
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-scissors"></i></div>
+            <div class="service-list-item__info">
+              <h3>Damen-Haarschnitt</h3>
+              <p>Professioneller Schnitt inkl. Waschen, Föhnen und Finish</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 45 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 45–60 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-droplet"></i></div>
+            <div class="service-list-item__info">
+              <h3>Colorierung (komplett)</h3>
+              <p>Vollständige Haarfärbung mit Pflege und Abschlussbehandlung</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 80 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 90–120 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div class="service-list-item__info">
+              <h3>Balayage & Highlights</h3>
+              <p>Natürliche Lichtreflexe für mehr Dimension und Tiefe</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 120 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 120–150 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-star"></i></div>
+            <div class="service-list-item__info">
+              <h3>Keratin-Behandlung</h3>
+              <p>Tiefenwirkende Glättung und Pflege für glattes, glänzendes Haar</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 150 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 120–180 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-crown"></i></div>
+            <div class="service-list-item__info">
+              <h3>Braut-Styling</h3>
+              <p>Hochzeitsfrisur inkl. Beratung, Anprobe und Styling am großen Tag</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 180 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 120–150 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nägel -->
+      <div class="tab-content" id="tab-naegel" style="display:none;">
+        <div class="service-list fade-in">
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+            <div class="service-list-item__info">
+              <h3>Klassische Maniküre</h3>
+              <p>Pflege, Formen, Lackieren — für perfekt gepflegte Hände</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 35 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 45–60 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-gem"></i></div>
+            <div class="service-list-item__info">
+              <h3>Gel-Maniküre</h3>
+              <p>Langhaltender Gellack für bis zu 3 Wochen perfekte Nägel</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 50 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 60–75 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-paintbrush"></i></div>
+            <div class="service-list-item__info">
+              <h3>Nail Art & Design</h3>
+              <p>Kreative Designs, Glitzer, Stempel und individuelle Kunstwerke</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 65 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 75–90 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-shoe-prints"></i></div>
+            <div class="service-list-item__info">
+              <h3>Klassische Pediküre</h3>
+              <p>Professionelle Fußpflege inkl. Peeling, Massage und Lackieren</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 45 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 60–75 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kosmetik -->
+      <div class="tab-content" id="tab-kosmetik" style="display:none;">
+        <div class="service-list fade-in">
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-spa"></i></div>
+            <div class="service-list-item__info">
+              <h3>Gesichtsbehandlung klassisch</h3>
+              <p>Tiefenreinigung, Peeling, Maske und Feuchtigkeitspflege</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 65 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 60–75 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-leaf"></i></div>
+            <div class="service-list-item__info">
+              <h3>Anti-Aging Behandlung</h3>
+              <p>Intensive Pflege gegen Falten mit Lifting-Effekt und Premium-Serum</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 90 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 75–90 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-eye"></i></div>
+            <div class="service-list-item__info">
+              <h3>Augenbrauen & Wimpern</h3>
+              <p>Augenbrauen formen, färben, Laminierung — Wimpern färben und liften</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 30 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 30–60 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-sun"></i></div>
+            <div class="service-list-item__info">
+              <h3>Mikrodermabrasion</h3>
+              <p>Professionelles Peeling für glattere, strahlende Haut</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 75 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 60 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Herren -->
+      <div class="tab-content" id="tab-herren" style="display:none;">
+        <div class="service-list fade-in">
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="service-list-item__info">
+              <h3>Herren-Haarschnitt</h3>
+              <p>Klassischer oder moderner Schnitt inkl. Waschen und Stylen</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 30 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 30–45 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-face-smile"></i></div>
+            <div class="service-list-item__info">
+              <h3>Bart rasieren & formen</h3>
+              <p>Professionelle Bartpflege mit heißem Handtuch und Premium-Pflegeprodukten</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 25 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 30 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-star"></i></div>
+            <div class="service-list-item__info">
+              <h3>Komplett-Paket Herren</h3>
+              <p>Haarschnitt + Bart + Gesichtspflege — das komplette Pflegeerlebnis</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 70 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 75–90 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+          <div class="service-list-item">
+            <div class="service-list-item__icon"><i class="fa-solid fa-droplet"></i></div>
+            <div class="service-list-item__info">
+              <h3>Herren-Colorierung</h3>
+              <p>Diskrete Grauabdeckung oder trendige Highlights für Herren</p>
+            </div>
+            <div class="service-list-item__meta">
+              <span class="service-list-item__price">ab 40 €</span>
+              <span class="service-list-item__time"><i class="fa-regular fa-clock"></i> 45–60 Min</span>
+              <a href="booking.html" class="btn btn-primary btn-sm">Buchen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--pink">
+    <div class="container" style="text-align:center;">
+      <div class="section-header fade-in" style="margin-bottom:32px;">
+        <span class="label">Bereit?</span>
+        <h2>Ihren Termin jetzt buchen</h2>
+        <p>Wählen Sie Ihre Wunschleistung und buchen Sie bequem online — in wenigen Sekunden.</p>
+      </div>
+      <a href="booking.html" class="btn btn-primary fade-in">
+        <i class="fa-regular fa-calendar-check"></i>
+        Termin online buchen
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Strip -->
+  <div class="contact-strip">
+    <div class="container">
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <div class="contact-item__label">Adresse</div>
+          <div class="contact-item__value">Mönckebergstraße 12, 20095 Hamburg</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <div class="contact-item__label">Telefon</div>
+          <div class="contact-item__value"><a href="tel:+4940123456789">+49 40 123 456 789</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-regular fa-clock"></i></div>
+        <div>
+          <div class="contact-item__label">Öffnungszeiten</div>
+          <div class="contact-item__value">Mo–Sa: 9:00–20:00 Uhr</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-brands fa-instagram"></i></div>
+        <div>
+          <div class="contact-item__label">Instagram</div>
+          <div class="contact-item__value"><a href="#" target="_blank">@perysbeauty</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="navbar__logo">PERYS<span>.</span></a>
+          <p>Ihr Premium-Schönheitssalon in Hamburg. Professionelle Haarpflege, Nägel und Kosmetikbehandlungen.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="services.html">Leistungen</a></li>
+            <li><a href="masters.html">Team</a></li>
+            <li><a href="gallery.html">Galerie</a></li>
+            <li><a href="contacts.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Leistungen</h4>
+          <ul>
+            <li><a href="services.html">Haarschnitt</a></li>
+            <li><a href="services.html">Colorierung</a></li>
+            <li><a href="services.html">Maniküre</a></li>
+            <li><a href="services.html">Kosmetik</a></li>
+            <li><a href="services.html">Barbier</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Kontakt</h4>
+          <ul>
+            <li><a href="tel:+4940123456789">+49 40 123 456 789</a></li>
+            <li><a href="mailto:info@perysbeauty.de">info@perysbeauty.de</a></li>
+            <li><a href="contacts.html">Mönckebergstraße 12</a></li>
+            <li><a href="booking.html">Termin buchen</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 Perys Beauty. Alle Rechte vorbehalten.</span>
+        <div style="display:flex;gap:20px;">
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="impressum.html">Impressum</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="js/script.js"></script>
+
+  <!-- Tawk.to Live Chat -->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {};
+    (function() {
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/69fa80658c63701c32a13773/1jnt8b3qu';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+</body>
+</html>

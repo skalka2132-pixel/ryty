@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galerie von Perys Beauty Hamburg — Vorher/Nachher, Nail Art, Kosmetik und Salonbilder. Lassen Sie sich inspirieren!">
+  <meta name="keywords" content="Friseur Galerie Hamburg, Vorher Nachher Haare, Nail Art Bilder, Kosmetik Ergebnisse Hamburg">
+  <meta property="og:title" content="Galerie — Perys Beauty Hamburg">
+  <meta property="og:description" content="Unsere Arbeiten in Bildern — Haare, Nägel, Kosmetik und Saloninterieur.">
+  <meta property="og:type" content="website">
+  <title>Galerie — Perys Beauty | Hamburg</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="js/data.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar__logo">PERYS<span>.</span></a>
+      <ul class="navbar__nav">
+        <li><a href="index.html">Start</a></li>
+        <li><a href="services.html">Leistungen</a></li>
+        <li><a href="masters.html">Team</a></li>
+        <li><a href="gallery.html" class="active">Galerie</a></li>
+        <li><a href="contacts.html">Kontakt</a></li>
+      </ul>
+      <a href="booking.html" class="btn btn-primary navbar__cta">Termin buchen</a>
+      <button class="navbar__burger" id="burgerBtn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="navbar__overlay" id="navOverlay"></div>
+  <div class="navbar__mobile" id="mobileNav">
+    <a href="index.html">Start</a>
+    <a href="services.html">Leistungen</a>
+    <a href="masters.html">Team</a>
+    <a href="gallery.html" class="active">Galerie</a>
+    <a href="contacts.html">Kontakt</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:24px;justify-content:center;">Termin buchen</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="label">Unsere Arbeiten</span>
+      <h1>Galerie</h1>
+      <p>Lassen Sie sich von unseren Ergebnissen und unserem Salon inspirieren.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Tabs -->
+      <div class="services-tabs fade-in" id="galleryTabs">
+        <button class="tab-btn active" data-gallery="all">Alle</button>
+        <button class="tab-btn" data-gallery="haare">Haare</button>
+        <button class="tab-btn" data-gallery="naegel">Nägel</button>
+        <button class="tab-btn" data-gallery="kosmetik">Kosmetik</button>
+        <button class="tab-btn" data-gallery="salon">Salon</button>
+      </div>
+
+      <div class="gallery-page-grid fade-in" id="galleryGrid">
+
+        <div class="gallery-page-item" data-category="haare">
+          <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=600&q=80" data-img-key="gallery-1" alt="Balayage Ergebnis" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="naegel">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" data-img-key="gallery-2" alt="Gel Maniküre" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="haare">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" data-img-key="gallery-3" alt="Haarschnitt" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="kosmetik">
+          <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600&q=80" data-img-key="gallery-4" alt="Kosmetikbehandlung" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="haare">
+          <img src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?w=600&q=80" data-img-key="gallery-5" alt="Haarfarbe" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="salon">
+          <img src="https://images.unsplash.com/photo-1470259078422-826894b933aa?w=600&q=80" data-img-key="gallery-6" alt="Salon Innenraum" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="naegel">
+          <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=600&q=80" data-img-key="gallery-7" alt="Nail Art Design" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="haare">
+          <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" data-img-key="gallery-8" alt="Styling Ergebnis" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="kosmetik">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&q=80" data-img-key="gallery-9" alt="Schönheitsbehandlung" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="salon">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" data-img-key="gallery-10" alt="Salon Atmosphäre" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="naegel">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80&crop=bottom" data-img-key="gallery-11" alt="French Maniküre" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+        <div class="gallery-page-item" data-category="haare">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80" data-img-key="gallery-12" alt="Colorierung" loading="lazy">
+          <div class="gallery-page-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--pink">
+    <div class="container" style="text-align:center;">
+      <div class="section-header fade-in" style="margin-bottom:32px;">
+        <span class="label">Beeindruckt?</span>
+        <h2>Werden Sie Teil unserer Galerie</h2>
+        <p>Buchen Sie jetzt Ihren Termin und lassen Sie sich von unserem Team verwöhnen.</p>
+      </div>
+      <a href="booking.html" class="btn btn-primary fade-in">
+        <i class="fa-regular fa-calendar-check"></i>
+        Jetzt Termin buchen
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Strip -->
+  <div class="contact-strip">
+    <div class="container">
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <div class="contact-item__label">Adresse</div>
+          <div class="contact-item__value">Mönckebergstraße 12, 20095 Hamburg</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <div class="contact-item__label">Telefon</div>
+          <div class="contact-item__value"><a href="tel:+4940123456789">+49 40 123 456 789</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-regular fa-clock"></i></div>
+        <div>
+          <div class="contact-item__label">Öffnungszeiten</div>
+          <div class="contact-item__value">Mo–Sa: 9:00–20:00 Uhr</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-brands fa-instagram"></i></div>
+        <div>
+          <div class="contact-item__label">Instagram</div>
+          <div class="contact-item__value"><a href="#" target="_blank">@perysbeauty</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="navbar__logo">PERYS<span>.</span></a>
+          <p>Ihr Premium-Schönheitssalon in Hamburg.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="services.html">Leistungen</a></li>
+            <li><a href="masters.html">Team</a></li>
+            <li><a href="gallery.html">Galerie</a></li>
+            <li><a href="contacts.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Leistungen</h4>
+          <ul>
+            <li><a href="services.html">Haarschnitt</a></li>
+            <li><a href="services.html">Colorierung</a></li>
+            <li><a href="services.html">Maniküre</a></li>
+            <li><a href="services.html">Kosmetik</a></li>
+            <li><a href="services.html">Barbier</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Kontakt</h4>
+          <ul>
+            <li><a href="tel:+4940123456789">+49 40 123 456 789</a></li>
+            <li><a href="mailto:info@perysbeauty.de">info@perysbeauty.de</a></li>
+            <li><a href="contacts.html">Mönckebergstraße 12</a></li>
+            <li><a href="booking.html">Termin buchen</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 Perys Beauty. Alle Rechte vorbehalten.</span>
+        <div style="display:flex;gap:20px;">
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="impressum.html">Impressum</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox__prev" id="lightboxPrev"><i class="fa-solid fa-chevron-left"></i></button>
+    <img src="" alt="" id="lightboxImg">
+    <button class="lightbox__next" id="lightboxNext"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <script src="js/script.js"></script>
+
+  <!-- Tawk.to Live Chat -->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {};
+    (function() {
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/69fa80658c63701c32a13773/1jnt8b3qu';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+</body>
+</html>

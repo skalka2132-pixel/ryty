@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Das Team von Perys Beauty Hamburg — erfahrene Stylisten, Nail Artists und Kosmetikerinnen. Termin direkt beim Lieblingsmaster buchen.">
+  <meta name="keywords" content="Friseur Team Hamburg, Stylist Hamburg, Kosmetikerin Hamburg, Nail Artist Hamburg">
+  <meta property="og:title" content="Unser Team — Perys Beauty Hamburg">
+  <meta property="og:description" content="Lernen Sie unsere Experten kennen — und buchen Sie direkt bei Ihrem Wunsch-Stylist.">
+  <meta property="og:type" content="website">
+  <title>Unser Team — Perys Beauty | Hamburg</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="js/data.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar__logo">PERYS<span>.</span></a>
+      <ul class="navbar__nav">
+        <li><a href="index.html">Start</a></li>
+        <li><a href="services.html">Leistungen</a></li>
+        <li><a href="masters.html" class="active">Team</a></li>
+        <li><a href="gallery.html">Galerie</a></li>
+        <li><a href="contacts.html">Kontakt</a></li>
+      </ul>
+      <a href="booking.html" class="btn btn-primary navbar__cta">Termin buchen</a>
+      <button class="navbar__burger" id="burgerBtn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="navbar__overlay" id="navOverlay"></div>
+  <div class="navbar__mobile" id="mobileNav">
+    <a href="index.html">Start</a>
+    <a href="services.html">Leistungen</a>
+    <a href="masters.html" class="active">Team</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="contacts.html">Kontakt</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:24px;justify-content:center;">Termin buchen</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="label">Lernen Sie uns kennen</span>
+      <h1>Unser Team</h1>
+      <p>Leidenschaftliche Experten, die Ihre Schönheit zur Kunst machen.</p>
+    </div>
+  </section>
+
+  <!-- Masters -->
+  <section class="section">
+    <div class="container">
+      <div class="masters-page-grid">
+
+        <!-- Anna -->
+        <div class="master-page-card fade-in fade-in-delay-1">
+          <div class="master-page-card__img">
+            <img src="https://images.unsplash.com/photo-1580618864265-f7b2ac5e6638?w=600&q=80" data-img-key="master-anna" alt="Anna Müller — Stylistin" loading="lazy">
+          </div>
+          <div class="master-page-card__body">
+            <div class="master-page-card__spec">Haarstyling & Colorierung</div>
+            <h3>Anna Müller</h3>
+            <div class="master-page-card__exp"><i class="fa-solid fa-award" style="color:var(--color-accent);margin-right:6px;"></i>10 Jahre Erfahrung</div>
+            <p class="master-page-card__bio">Anna ist spezialisiert auf moderne Haarschnitte und kreative Colorierungen. Ausgebildet in Berlin und Paris, bringt sie internationale Trends nach Hamburg.</p>
+            <div class="master-page-card__skills">
+              <span class="skill-tag">Balayage</span>
+              <span class="skill-tag">Highlights</span>
+              <span class="skill-tag">Keratin</span>
+              <span class="skill-tag">Braut-Styling</span>
+            </div>
+            <a href="booking.html?master=Anna" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-regular fa-calendar-check"></i>
+              Bei Anna buchen
+            </a>
+          </div>
+        </div>
+
+        <!-- Sophie -->
+        <div class="master-page-card fade-in fade-in-delay-2">
+          <div class="master-page-card__img">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&q=80" data-img-key="master-sophie" alt="Sophie Klein — Nail Artist" loading="lazy">
+          </div>
+          <div class="master-page-card__body">
+            <div class="master-page-card__spec">Nail Art & Maniküre</div>
+            <h3>Sophie Klein</h3>
+            <div class="master-page-card__exp"><i class="fa-solid fa-award" style="color:var(--color-accent);margin-right:6px;"></i>7 Jahre Erfahrung</div>
+            <p class="master-page-card__bio">Sophie verwandelt Nägel in kleine Kunstwerke. Ihre Designs sind einzigartig und von modernsten Nail-Art-Trends inspiriert. Jede Behandlung ist ein Erlebnis.</p>
+            <div class="master-page-card__skills">
+              <span class="skill-tag">Gel-Maniküre</span>
+              <span class="skill-tag">Nail Art</span>
+              <span class="skill-tag">French</span>
+              <span class="skill-tag">Pediküre</span>
+            </div>
+            <a href="booking.html?master=Sophie" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-regular fa-calendar-check"></i>
+              Bei Sophie buchen
+            </a>
+          </div>
+        </div>
+
+        <!-- Maria -->
+        <div class="master-page-card fade-in fade-in-delay-3">
+          <div class="master-page-card__img">
+            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80" data-img-key="master-maria" alt="Maria Hoffmann — Kosmetikerin" loading="lazy">
+          </div>
+          <div class="master-page-card__body">
+            <div class="master-page-card__spec">Kosmetologie & Pflege</div>
+            <h3>Maria Hoffmann</h3>
+            <div class="master-page-card__exp"><i class="fa-solid fa-award" style="color:var(--color-accent);margin-right:6px;"></i>8 Jahre Erfahrung</div>
+            <p class="master-page-card__bio">Maria ist Expertin für Hautpflege und Schönheitsbehandlungen. Mit ihrer einfühlsamen Art und professionellen Techniken bringt sie Ihre Haut zum Strahlen.</p>
+            <div class="master-page-card__skills">
+              <span class="skill-tag">Anti-Aging</span>
+              <span class="skill-tag">Peeling</span>
+              <span class="skill-tag">Augenbrauen</span>
+              <span class="skill-tag">Wimpern</span>
+            </div>
+            <a href="booking.html?master=Maria" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-regular fa-calendar-check"></i>
+              Bei Maria buchen
+            </a>
+          </div>
+        </div>
+
+        <!-- Leon -->
+        <div class="master-page-card fade-in fade-in-delay-4">
+          <div class="master-page-card__img">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80" data-img-key="master-leon" alt="Leon Schmidt — Barbier" loading="lazy">
+          </div>
+          <div class="master-page-card__body">
+            <div class="master-page-card__spec">Barbier & Herrenpflege</div>
+            <h3>Leon Schmidt</h3>
+            <div class="master-page-card__exp"><i class="fa-solid fa-award" style="color:var(--color-accent);margin-right:6px;"></i>6 Jahre Erfahrung</div>
+            <p class="master-page-card__bio">Leon ist der Mann für Männer — klassische und moderne Haarschnitte, präzise Bartformung und das unvergleichliche Erlebnis einer heißen Rasur.</p>
+            <div class="master-page-card__skills">
+              <span class="skill-tag">Haarschnitt</span>
+              <span class="skill-tag">Bartpflege</span>
+              <span class="skill-tag">Rasur</span>
+              <span class="skill-tag">Colorierung</span>
+            </div>
+            <a href="booking.html?master=Leon" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-regular fa-calendar-check"></i>
+              Bei Leon buchen
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="label">Unser Versprechen</span>
+        <h2>Was uns auszeichnet</h2>
+      </div>
+      <div class="features__grid fade-in">
+        <div class="feature-card">
+          <div class="feature-card__icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>Zertifiziert & Ausgebildet</h3>
+          <p>Alle Teammitglieder sind zertifiziert und bilden sich regelmäßig weiter.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon"><i class="fa-solid fa-heart"></i></div>
+          <h3>Mit Leidenschaft</h3>
+          <p>Wir lieben unsere Arbeit — und das spüren Sie bei jedem Besuch.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon"><i class="fa-solid fa-comments"></i></div>
+          <h3>Persönliche Beratung</h3>
+          <p>Jeder Termin beginnt mit einer individuellen Beratung für das beste Ergebnis.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon"><i class="fa-solid fa-leaf"></i></div>
+          <h3>Premium-Produkte</h3>
+          <p>Wir verwenden ausschließlich hochwertige, hautfreundliche Produkte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Strip -->
+  <div class="contact-strip">
+    <div class="container">
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <div class="contact-item__label">Adresse</div>
+          <div class="contact-item__value">Mönckebergstraße 12, 20095 Hamburg</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <div class="contact-item__label">Telefon</div>
+          <div class="contact-item__value"><a href="tel:+4940123456789">+49 40 123 456 789</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-regular fa-clock"></i></div>
+        <div>
+          <div class="contact-item__label">Öffnungszeiten</div>
+          <div class="contact-item__value">Mo–Sa: 9:00–20:00 Uhr</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item__icon"><i class="fa-brands fa-instagram"></i></div>
+        <div>
+          <div class="contact-item__label">Instagram</div>
+          <div class="contact-item__value"><a href="#" target="_blank">@perysbeauty</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="navbar__logo">PERYS<span>.</span></a>
+          <p>Ihr Premium-Schönheitssalon in Hamburg.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="services.html">Leistungen</a></li>
+            <li><a href="masters.html">Team</a></li>
+            <li><a href="gallery.html">Galerie</a></li>
+            <li><a href="contacts.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Leistungen</h4>
+          <ul>
+            <li><a href="services.html">Haarschnitt</a></li>
+            <li><a href="services.html">Colorierung</a></li>
+            <li><a href="services.html">Maniküre</a></li>
+            <li><a href="services.html">Kosmetik</a></li>
+            <li><a href="services.html">Barbier</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Kontakt</h4>
+          <ul>
+            <li><a href="tel:+4940123456789">+49 40 123 456 789</a></li>
+            <li><a href="mailto:info@perysbeauty.de">info@perysbeauty.de</a></li>
+            <li><a href="contacts.html">Mönckebergstraße 12</a></li>
+            <li><a href="booking.html">Termin buchen</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 Perys Beauty. Alle Rechte vorbehalten.</span>
+        <div style="display:flex;gap:20px;">
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="impressum.html">Impressum</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="js/script.js"></script>
+
+  <!-- Tawk.to Live Chat -->
+  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {};
+    (function() {
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/69fa80658c63701c32a13773/1jnt8b3qu';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+</body>
+</html>
